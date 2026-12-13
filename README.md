@@ -249,9 +249,9 @@ REACT_APP_REGION=<AWS region>
 
 | Name | Role | GitHub |
 |---|---|---|
-| _Your Name_ | _e.g. Backend / AWS_ | [@username](https://github.com/username) |
+| _YourName_ | _e.g. Backend / AWS_ | [@username](https://github.com/username) |
 | _Teammate_ | _e.g. Frontend_ | [@username](https://github.com/username) |
 | _Teammate_ | _e.g. AI / Prompts_ | [@username](https://github.com/username) |
 
 
-<p align="center">Built with ☁️ on AWS for <strong>Track 2: Notice Radar</strong></p>
+<p align="center">Built with cloud on AWS for <strong>Track 2: Notice Radar</strong></p>
