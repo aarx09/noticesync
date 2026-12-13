@@ -24,3 +24,17 @@ Thumbs.db
 # Build files
 dist/
 build/
+
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+node_modules/
+cdk.out/
+*.pem
+*.key
+./aws
