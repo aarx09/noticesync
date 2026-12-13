@@ -178,8 +178,7 @@ NoticeSync/
 │   ├── style.css           # Styling, layout and responsive design
 │   └── script.js           # Frontend logic and interactions
 │
-├── backend/
-│   backend/
+backend/
 │
 ├── config.py
 ├── requirements.txt
@@ -187,40 +186,28 @@ NoticeSync/
 ├── functions/
 │   ├── acknowledge/
 │   │   └── handler.py
-│   │
 │   ├── approve/
 │   │   └── handler.py
-│   │
 │   ├── getAcknowledgments/
 │   │   └── handler.py
-│   │
 │   ├── getEvents/
 │   │   └── handler.py
-│   │
 │   ├── getNotices/
 │   │   └── handler.py
-│   │
 │   ├── getUser/
 │   │   └── handler.py
-│   │
 │   ├── managePermissions/
 │   │   └── handler.py
-│   │
 │   ├── manageStaffSchedules/
 │   │   └── handler.py
-│   │
 │   ├── registerBrowser/
 │   │   └── handler.py
-│   │
 │   ├── reject/
 │   │   └── handler.py
-│   │
 │   ├── reviseNotice/
 │   │   └── handler.py
-│   │
 │   ├── sendNotification/
 │   │   └── handler.py
-│   │
 │   └── submit/
 │       └── handler.py
 │
