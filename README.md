@@ -32,7 +32,7 @@ Notice Sync is a notice hub. A class rep, faculty member or club lead **pastes t
 -  **Change alerts:** when a room or deadline moves, everyone affected is told what changed (e.g. `Room 204 → Lab 3`)
 -  **Seen-by tracking:** a "Got it" tap lets reps see who has and hasn't acknowledged a change
 -  **Human-in-the-loop:** nothing is sent until a person approves it
--  **Multi-language alerts:** regional-language versions via Amazon Translate
+-  **Bilingual alerts:** Bilingual versions via Amazon Translate [English/Hindi]
 -  **Photo/PDF support:** read notices from images and scanned documents
 
 ## Architecture
@@ -69,37 +69,45 @@ notice-sync (AWS architecture)
 
 ```
 
-> *Replace this with an exported architecture diagram image in `/docs` once finalised.*
-
 ## AWS Services Used
 
 | Service | Role in Notice Sync |
 |---|---|
-| **API Gateway** | REST API for the web app |
-| **Lambda** | Business logic: submit, approve, subscribe, acknowledge |
+| **Amazon S3** | Stores uploaded notices and hosts the frontend |
+| **Amazon CloudFront** | Delivers the front over HTTPS |
+| **Amazon API Gateway** | REST API for the web app endpoints |
+| **Amazon Lambda** | Business logic: submit, approve, acknowledge |
 | **Amazon Bedrock** | Extracts structured data from notices, drafts reminder text, summarises changes |
-| **DynamoDB** | Stores notices, versions, groups, subscriptions and acknowledgements |
+| **Amazon DynamoDB** | Stores notices, versions, groups, subscriptions and acknowledgements |
 | **EventBridge Scheduler** | Creates one-time reminders at exact times |
 | **S3** | Stores uploaded notices and hosts the frontend |
-| **Textract** | Reads photos of notice boards and scanned PDFs |
+| **Amazon Textract** | Reads photos of notice boards and scanned PDFs |
 | **Step Functions** | Orchestrates extract → approval → schedule → send, with a wait-for-approval step |
-| **Cognito** | Authentication with roles (student, rep, faculty, admin) |
+| **Amazon Cognito** | Handling authentication with roles (student, rep, faculty) |
+| **React** | Builds the frontend interface |
+| **Progressive Web App(PWA)** | Makes Notice Sync installable on supported devices |
+| **Service Worker** | Receives background push events and display notifications |
+| **Web App Manifest** | Defines the app name, icons and installation metadata |
+| **Web Push API** | Allows users to subscribe to push notifications |
+| **Notifications API** | Displays notifications on supported devices |
+| **VAPID** | Authenticates the application when sending Web  |
 | **SES** | Email reminders and weekly digests |
 | **Comprehend** | Language detection and entity hints |
-| **Translate** | Regional-language alerts |
+| **Translate** | Bilingual language alerts |
 | **CloudFront + WAF** | Fast, protected frontend delivery |
 | **CloudWatch / X-Ray** | Monitoring and tracing |
 | **KMS** | Encryption of stored notices |
 
 ## How It Works
 
-1. **Submit:** a rep pastes text or uploads a notice (image/PDF/email). Files are stored in S3.
-2. **Extract:** Textract reads images/PDFs, Comprehend detects the language, and Bedrock returns structured data with a confidence score.
-3. **Approve:** a person reviews the extracted draft next to the original notice. Uncertain dates are highlighted.
-4. **Schedule:** EventBridge Scheduler creates reminders (e.g. 3 days, 1 day and 2 hours before a deadline).
-5. **Deliver:**SES sends email; Translate adds language versions.
-6. **Detect changes:** a new notice matching an existing one (same course and type) is stored as a new version, the difference is shown, and an urgent alert is sent.
-7. **Track:** each alert contains a link, and tapping "Got it" writes an acknowledgement to DynamoDB.
+1. **Submit a notice:** A representative or faculty member pastes announcement text or uploads a notice image/PDF. Uploaded files are stored in Amazon S3.
+2. **Extract:** TAmazon Textract reads text from images and scanned PDFs. Amazon Bedrock processes the extracted content and returns structured information such as the notice type, date, time, room, subject and intended audience.
+3. **Approve:** An authorized person reviews the extracted information alongside the original notice. Uncertain or potentially misread fields are highlighted for manual verification.
+4. **Schedule:** Once approved, Amazon EventBridge Scheduler creates scheduled reminder events, such as three days, one day and two hours before a deadline.
+5. **Subscribe to Notifications:** Students grant notification permission through the PWA. Their browser creates a Web Push subscription containing an endpoint and encryption keys, which are stored in DynamoDB.
+6. **Deliver Notifications:** When a scheduled reminder is triggered, Lambda retrieves the relevant recipients and sends Web Push notifications using VAPID credentials. The service worker receives the push event and displays the notification on the student's device
+7. **Detect changes:** When an updated notice matches an existing notice, the system stores it as a new version and highlights the differences. An urgent notification is sent to affected students.
+8. **Track:** each alert contains a link, and tapping "Got it" writes an acknowledgement to DynamoDB.
 
 ## Data Model
 
@@ -120,17 +128,33 @@ notice-sync (AWS architecture)
 
 ```
 notice-sync/
-├── frontend/          # Web app (hosted on S3 + CloudFront)
+│
+├── frontend/
+│   ├── public/
+│   │   ├── manifest.webmanifest
+│   │   ├── service-worker.js
+│   │   └── icons/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── services/
+│   │       └── pushNotifications.js
+│   └── package.json
+│
 ├── backend/
-│   ├── functions/     # Lambda handlers (submit, approve, subscribe, acknowledge)
-│   └── workflows/     # Step Functions state machine definition
-├── infra/             # IaC (AWS CDK / SAM / CloudFormation)
-├── prompts/           # Bedrock extraction and summary prompts
-├── docs/              # Architecture diagram, screenshots
+│   ├── functions/
+│   │   ├── submit/
+│   │   ├── approve/
+│   │   ├── subscribe/
+│   │   ├── sendNotification/
+│   │   └── acknowledge/
+│   └── workflows/
+│
+├── infra/                 # AWS CDK
+├── prompts/               # Bedrock extraction prompts
+├── docs/                  # Architecture diagrams and screenshots
 └── README.md
 ```
-
->  *Adjust this to match your actual folder layout.*
 
 ## Getting Started
 
