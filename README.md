@@ -298,5 +298,5 @@ NoticeSync was developed collaboratively as part of AWS CodeQuest 2026.
 
 ---
 
-<p align="center">>Track 2: Notice Radar</strong></p>
+<p align="center">Track 2: Notice Radar</strong></p>
 <p align="center">Built collaboratively with innovation, creativity and teamwork for AWS CodeQuest 2026.</strong></p>
