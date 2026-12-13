@@ -9,7 +9,7 @@ AI-powered academic notice intelligence platform built using AWS
 
 ![AWS](https://img.shields.io/badge/Built%20on-AWS-FF9900?logo=amazonaws&logoColor=white)
 ![Serverless](https://img.shields.io/badge/Architecture-Serverless-blueviolet)
-![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+
 
 ---
 
