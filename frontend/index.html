@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoticeSync</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <main id="login-screen" class="login-screen">
+        <div class="login-box">
+            <div class="logo">N<span>.</span></div>
+
+            <h1>Notice<span>Sync</span></h1>
+            <p class="subtitle">Your notices. Your schedule. One place.</p>
+
+            <h2>Welcome back.</h2>
+            <p>Select your account type to continue.</p>
+
+            <div class="role-options">
+                <button class="role-btn selected" data-role="Student">Student</button>
+                <button class="role-btn" data-role="Faculty">Faculty</button>
+                <button class="role-btn" data-role="Non-teaching Staff">Non-teaching Staff</button>
+            </div>
+
+            <form id="login-form">
+                <label for="username">Username</label>
+                <input id="username" type="text" placeholder="Enter your username" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="Enter your password" required>
+
+                <button class="primary-btn" type="submit">Login →</button>
+            </form>
+
+            <p class="small-text">Don't have an account? <a href="#" id="signup-link">Sign up</a></p>
+        </div>
+    </main>
+
+    <!-- MAIN APPLICATION -->
+    <main id="app-screen" class="app-screen hidden">
+
+        <header class="topbar">
+            <div class="brand">Notice<span>Sync</span></div>
+
+            <div class="header-actions">
+                <button class="icon-btn" id="notification-btn" title="Notifications">🕭</button>
+                <button class="icon-btn" id="settings-btn" title="Settings">⚙</button>
+            </div>
+        </header>
+
+        <section class="workspace">
+        
+<section class="workspace">
+
+    <div class="welcome">
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1>Welcome, <span id="display-name">User</span>.</h1>
+        <p class="subtitle" id="display-role">Student</p>
+    </div>
+
+    <!-- UPCOMING -->
+    <section class="task-section">
+        <div class="section-heading">
+            <h2>Upcoming Tasks <span id="upcoming-count">(0)</span></h2>
+        </div>
+        <div id="upcoming-categories" class="category-grid"></div>
+        <div id="upcoming-list" class="task-list"></div>
+    </section>
+
+    <!-- COMPLETED -->
+    <section class="task-section">
+        <div class="section-heading">
+            <h2>Completed <span id="completed-count">(0)</span></h2>
+        </div>
+        <div id="completed-categories" class="category-grid"></div>
+        <div id="completed-list" class="task-list"></div>
+    </section>
+
+    <!-- CHANGES -->
+    <section class="task-section">
+        <div class="section-heading">
+            <h2>Changes <span id="changes-count">(0)</span></h2>
+        </div>
+        <div id="changes-list" class="task-list"></div>
+    </section>
+
+    <!-- MISSED -->
+    <section class="task-section">
+        <div class="section-heading">
+            <h2>Missed <span id="missed-count">(0)</span></h2>
+        </div>
+        <div id="missed-list" class="task-list"></div>
+    </section>
+
+</section>
+
+<!-- CATEGORY POPUP -->
+<div class="modal hidden" id="category-modal">
+    <div class="modal-content">
+        <button class="close-btn" data-close="category-modal">×</button>
+        <p class="eyebrow" id="category-status">UPCOMING</p>
+        <h2 id="category-title">Assignment</h2>
+        <div id="category-task-list" class="task-list"></div>
+    </div>
+</div>
+
+
+        <button class="add-btn" id="add-btn" title="Upload notice">+</button>
+
+        <!-- UPLOAD POPUP -->
+        <div class="modal hidden" id="upload-modal">
+            <div class="modal-content">
+                <button class="close-btn" data-close="upload-modal">×</button>
+                <p class="eyebrow">NEW ANNOUNCEMENT</p>
+                <h2>Upload Notice</h2>
+
+                <form id="upload-form">
+                    <label for="task-title">Notice title</label>
+                    <input id="task-title" type="text" placeholder="Enter notice title" required>
+
+                    <label for="task-description">Announcement text</label>
+                    <textarea id="task-description" placeholder="Paste your announcement here..."></textarea>
+
+                    <label for="task-file">Or upload an image / PDF</label>
+                    <input id="task-file" type="file" accept=".jpg,.jpeg,.png,.pdf">
+
+                    <label for="task-date">Deadline date</label>
+                    <input id="task-date" type="date" required>
+
+                    <label for="task-time">Deadline time</label>
+                    <input id="task-time" type="time" required>
+
+                    <label for="task-category">Priority</label>
+                    
+<label for="task-type">Task Type</label>
+<select id="task-type" required></select>
+
+<label for="task-category">Priority</label>
+<select id="task-category">
+    <option value="Normal">Normal</option>
+    <option value="Urgent">Urgent</option>
+</select>
+
+
+                    <button type="submit" class="primary-btn">Save Notice</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SETTINGS POPUP -->
+        <div class="modal hidden" id="settings-modal">
+            <div class="modal-content">
+                <button class="close-btn" data-close="settings-modal">×</button>
+                <p class="eyebrow">PREFERENCES</p>
+                <h2>Settings</h2>
+
+                <p>Username: <strong id="settings-name"></strong></p>
+                <p>Account type: <strong id="settings-role"></strong></p>
+
+                <div class="setting-row">
+                    <label for="notification-toggle">Enable notifications</label>
+                    <input type="checkbox" id="notification-toggle" checked>
+                </div>
+
+                <button class="secondary-btn" id="logout-btn">Log out</button>
+                <button class="danger-btn" id="delete-btn">Delete account</button>
+            </div>
+        </div>
+
+        <!-- TASK DETAILS POPUP -->
+        <div class="modal hidden" id="details-modal">
+            <div class="modal-content">
+                <button class="close-btn" data-close="details-modal">×</button>
+                <p class="eyebrow">TASK DETAILS</p>
+                <h2 id="detail-title"></h2>
+                <p id="detail-description"></p>
+                <p id="detail-deadline"></p>
+                <p id="detail-category"></p>
+                <button class="primary-btn" id="complete-btn">Mark as completed</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
