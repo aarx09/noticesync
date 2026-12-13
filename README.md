@@ -3,6 +3,9 @@ AI-powered academic notice intelligence platform built using AWS
 
 ### APP DEMO URL:
 [Click here to view NoticeSync](https://main.d2fb82oib1okrd.amplifyapp.com/)
+
+### PROJECT VIDEO
+[Click here to view Project Video](https://drive.google.com/file/d/1FwFSsdH8ZpGAl3LnISOWAlm-NSJ2yEtv/view?usp=drivesdk)
 # Notice Sync
 
 > Deadlines and room changes shouldn't get buried in group chats. Notice Sync turns messy announcements into structured, dated, targeted alerts, with a human approving everything before it is sent.
