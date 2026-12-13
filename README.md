@@ -112,37 +112,68 @@ notice-sync (AWS architecture)
 7. **Detect changes:** When an updated notice matches an existing notice, the system stores it as a new version and highlights the differences. An urgent notification is sent to affected students.
 8. **Track:** each alert contains a link, and tapping "Got it" writes an acknowledgement to DynamoDB.
 
-## Data Model
+### Data Model
 
-| Table | Key attributes |
+| Table | Key Attributes |
 |---|---|
-| **Notices** | `noticeId`, `version`, `type`, `dateTime`, `room`, `audienceGroups`, `status` (draft/approved), `sourceFile` |
-| **Groups** | `groupId`, `name` (e.g. "CSE-3A", "Robotics Club") |
-| **Subscriptions** | `userId` → `groupIds` (builds the personal feed) |
-| **Acknowledgements** | `noticeId#version`, `userId`, `seenAt` |
+| Users | `userId`, `name`, `role`, `department`, `semester`, `section` |
+| Notices | `noticeId`, `version`, `title`, `type`, `description`, `dateTime`, `endDateTime` (optional), `venue` (optional), `audienceGroups`, `status`, `sourceFile`, `eventCategory` |
+| Groups | `groupId`, `name` |
+| Permissions | `userId`, `groupIds` (controls group access and personalized feeds) |
+| BrowserNotifications | `userId`, `endpoint`, `encryptionKeys` |
+| Acknowledgements | `noticeId#version`, `userId`, `acknowledgedAt` |
+| StaffSchedules | `scheduleId`, `staffId`, `duty`, `startDateTime`, `endDateTime`, `location` |
 
-## Responsible Design
+## Table Responsibilities
 
-- **A human approves every notice before it is sent.** AI can misread dates (e.g. `03/04` vs `04/03`), so low-confidence fields are flagged for the reviewer.
-- **No private chat access.** Notice Sync only processes notices that someone explicitly pastes or uploads.
-- Stored notices are encrypted with KMS, and access is controlled by Cognito roles.
+| Table | Function |
+|---|---|
+| Users | Stores user profiles and roles. |
+| Notices | Stores announcements, event information, approval status and revision history. |
+| Groups | Organizes students and staff into classes, departments and clubs. |
+| Permissions | Determines which groups and notices a user can access. |
+| BrowserNotifications | Stores browser registration details required for push notifications. |
+| Acknowledgements | Tracks which users have acknowledged each notice version. |
+| StaffSchedules | Stores assigned staff duties, timings and locations. |
+
+## User Roles
+
+| Role | Login Portal |
+|---|---|
+| Student | Student |
+| Teaching Staff | Faculty |
+| Non-Teaching Staff | Rep |
+
+Semester and section attributes apply to students, while duty schedules apply to staff. Access is controlled through user roles and group permissions.
+
+## Priority-Based Notification Scheduling
+
+| Event Category | Notification Lead Time | Notification Frequency | Total Reminders |
+|---|---|---|---|
+| NORMAL | 60 minutes | 60 minutes | 1 |
+| URGENT | 180 minutes | 60 minutes | 3 |
+
+EventBridge Scheduler triggers AWS Lambda, which retrieves authorized recipients and delivers browser push notifications using Web Push and VAPID.
+
+- **NORMAL:** Notification one hour before the event.
+- **URGENT:** Notifications three hours, two hours and one hour before the event.
+
+Reminder intervals are defined in the backend rather than stored separately in DynamoDB.
+
+If an event is rescheduled or cancelled, outdated notification schedules are updated or removed.
+
+All notices, event categories and extracted timings require human approval before publication and notification scheduling.
+
 
 ## Project Structure
 
 ```
-notice-sync/
+NoticeSync/
 │
 ├── frontend/
-│   ├── public/
-│   │   ├── manifest.webmanifest
-│   │   ├── service-worker.js
-│   │   └── icons/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── services/
-│   │       └── pushNotifications.js
-│   └── package.json
+│   ├── index.html          # Main application structure and UI
+│   ├── style.css           # Styling, layout and responsive design
+│   └── script.js           # Frontend logic and interactions
 │
 ├── backend/
 │   ├── functions/
@@ -153,6 +184,7 @@ notice-sync/
 │   │   └── acknowledge/
 │   └── workflows/
 │
+├── .gitignore
 ├── infra/                 # AWS CDK
 ├── prompts/               # Bedrock extraction prompts
 ├── docs/                  # Architecture diagrams and screenshots
