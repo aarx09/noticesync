@@ -266,15 +266,37 @@ npm install
 npm start
 ```
 
+## Team Members & Contributions
 
-##  Team
+NoticeSync was developed collaboratively as part of AWS CodeQuest 2026.
 
-| Name | GitHub |
-|---|---|
-| Aaryan Aditya Das | [@aarx09](https://github.com/aarx09) |
-| Aakanksha Kishore| [@Aakanksha-2025](https://github.com/Aakanksha-2025) |
-| Shreya Mondal | [@shreya-mondal26](https://github.com/shreya-mondal26) |
-| Hemakshi Rout|  [@hemakshii15](https://github.com/hemakshii15) |
+| Team Member | Contributions | GitHub |
+|-------------|---------------|---|
+| Aaryan Aditya Das | Backend Development | [@aarx09](https://github.com/aarx09) |
+| Shreya Mondal | Backend Development | [@shreya-mondal26](https://github.com/shreya-mondal26) |
+| Aakanksha Kishore | Backend Development, Frontend Design & Development | [@Aakanksha-2025](https://github.com/Aakanksha-2025) |
+| Hemakshi Rout | Backend Development, Frontend Design & Development |  [@hemakshii15](https://github.com/hemakshii15) |
 
+### Backend Development
+*Aaryan Aditya Das, Shreya Mondal, Hemakshi Rout and Aakanksha Kishore*
 
-<p align="center">Built with cloud on AWS for <strong>Track 2: Notice Radar</strong></p>
+- Backend architecture and business logic
+- Python and AWS Lambda development
+- Database management
+- API development and integration
+- Authentication and authorization
+- Notice processing and management
+
+### Frontend Design & Development
+*Aakanksha Kishore and Hemakshi Rout*
+
+- User interface and user experience design
+- Responsive website development
+- Role-based dashboards
+- Interactive components and navigation
+- Notice management interface
+
+---
+
+<p align="center">>Track 2: Notice Radar</strong></p>
+<p align="center">Built collaboratively with innovation, creativity and teamwork for AWS CodeQuest 2026.</strong></p>
