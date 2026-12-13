@@ -84,7 +84,6 @@ notice-sync (AWS architecture)
 | **Textract** | Reads photos of notice boards and scanned PDFs |
 | **Step Functions** | Orchestrates extract → approval → schedule → send, with a wait-for-approval step |
 | **Cognito** | Authentication with roles (student, rep, faculty, admin) |
-| **SNS** | Group-wise fan-out of SMS/push notifications |
 | **SES** | Email reminders and weekly digests |
 | **Comprehend** | Language detection and entity hints |
 | **Translate** | Regional-language alerts |
@@ -98,7 +97,7 @@ notice-sync (AWS architecture)
 2. **Extract:** Textract reads images/PDFs, Comprehend detects the language, and Bedrock returns structured data with a confidence score.
 3. **Approve:** a person reviews the extracted draft next to the original notice. Uncertain dates are highlighted.
 4. **Schedule:** EventBridge Scheduler creates reminders (e.g. 3 days, 1 day and 2 hours before a deadline).
-5. **Deliver:** SNS topics (one per class/club) fan out to subscribers; SES sends email; Translate adds language versions.
+5. **Deliver:**SES sends email; Translate adds language versions.
 6. **Detect changes:** a new notice matching an existing one (same course and type) is stored as a new version, the difference is shown, and an urgent alert is sent.
 7. **Track:** each alert contains a link, and tapping "Got it" writes an acknowledgement to DynamoDB.
 
