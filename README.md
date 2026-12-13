@@ -10,13 +10,13 @@ AI-powered academic notice intelligence platform built using AWS
 
 ---
 
-## 📌 Problem
+## Problem
 
 Important notices such as assignment deadlines, exam schedules and room changes are scattered across WhatsApp groups, emails and physical notice boards. Students miss them, class representatives re-type and forward the same message again and again, and faculty can't tell whether a change actually reached everyone.
 
 **Who it affects:** students, class representatives, club members and faculty.
 
-## 💡 Our Solution
+## Our Solution
 
 Notice Sync is a notice hub. A class rep, faculty member or club lead **pastes text or uploads a photo/PDF** of a notice. The system:
 
@@ -27,15 +27,15 @@ Notice Sync is a notice hub. A class rep, faculty member or club lead **pastes t
 
 ### Key Features
 
-- 📝 **Paste-a-notice reminders:** a dated reminder goes only to the relevant classes and clubs
-- 📰 **Personal feed:** one feed per student, built from the clubs and classes they follow
-- 🚨 **Change alerts:** when a room or deadline moves, everyone affected is told what changed (e.g. `Room 204 → Lab 3`)
-- 👀 **Seen-by tracking:** a "Got it" tap lets reps see who has and hasn't acknowledged a change
-- ✅ **Human-in-the-loop:** nothing is sent until a person approves it
-- 🌐 **Multi-language alerts:** regional-language versions via Amazon Translate
-- 🖼️ **Photo/PDF support:** read notices from images and scanned documents
+-  **Paste-a-notice reminders:** a dated reminder goes only to the relevant classes and clubs
+-  **Personal feed:** one feed per student, built from the clubs and classes they follow
+-  **Change alerts:** when a room or deadline moves, everyone affected is told what changed (e.g. `Room 204 → Lab 3`)
+-  **Seen-by tracking:** a "Got it" tap lets reps see who has and hasn't acknowledged a change
+-  **Human-in-the-loop:** nothing is sent until a person approves it
+-  **Multi-language alerts:** regional-language versions via Amazon Translate
+-  **Photo/PDF support:** read notices from images and scanned documents
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 notice-sync (AWS architecture)
@@ -70,9 +70,9 @@ notice-sync (AWS architecture)
     └── CloudWatch / X-Ray        # monitoring and tracing
 ```
 
-> 📎 *Replace this with an exported architecture diagram image in `/docs` once finalised.*
+> *Replace this with an exported architecture diagram image in `/docs` once finalised.*
 
-## ☁️ AWS Services Used
+## AWS Services Used
 
 | Service | Role in Notice Sync |
 |---|---|
@@ -93,7 +93,7 @@ notice-sync (AWS architecture)
 | **CloudWatch / X-Ray** | Monitoring and tracing |
 | **KMS** | Encryption of stored notices |
 
-## 🔄 How It Works
+## How It Works
 
 1. **Submit:** a rep pastes text or uploads a notice (image/PDF/email). Files are stored in S3.
 2. **Extract:** Textract reads images/PDFs, Comprehend detects the language, and Bedrock returns structured data with a confidence score.
@@ -103,7 +103,7 @@ notice-sync (AWS architecture)
 6. **Detect changes:** a new notice matching an existing one (same course and type) is stored as a new version, the difference is shown, and an urgent alert is sent.
 7. **Track:** each alert contains a link, and tapping "Got it" writes an acknowledgement to DynamoDB.
 
-## 🗄️ Data Model
+## Data Model
 
 | Table | Key attributes |
 |---|---|
@@ -112,13 +112,13 @@ notice-sync (AWS architecture)
 | **Subscriptions** | `userId` → `groupIds` (builds the personal feed) |
 | **Acknowledgements** | `noticeId#version`, `userId`, `seenAt` |
 
-## 🛡️ Responsible Design
+## Responsible Design
 
 - **A human approves every notice before it is sent.** AI can misread dates (e.g. `03/04` vs `04/03`), so low-confidence fields are flagged for the reviewer.
 - **No private chat access.** Notice Sync only processes notices that someone explicitly pastes or uploads.
 - Stored notices are encrypted with KMS, and access is controlled by Cognito roles.
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 notice-sync/
@@ -132,9 +132,9 @@ notice-sync/
 └── README.md
 ```
 
-> ✏️ *Adjust this to match your actual folder layout.*
+>  *Adjust this to match your actual folder layout.*
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -176,7 +176,7 @@ REACT_APP_USER_POOL_CLIENT_ID=<Cognito App Client ID>
 REACT_APP_REGION=<AWS region>
 ```
 
-> ⚠️ Never commit `.env` files or AWS credentials.
+>  Never commit `.env` files or AWS credentials.
 
 ## 🗺️ Roadmap
 
@@ -188,7 +188,7 @@ REACT_APP_REGION=<AWS region>
 - [ ] **Phase 5:** Textract (photos/PDFs), Step Functions workflow, Translate, `.ics` calendar export
 - [ ] **Phase 6:** CloudFront + WAF, monitoring, demo data
 
-## 👥 Team
+##  Team
 
 | Name | Role | GitHub |
 |---|---|---|
@@ -196,7 +196,7 @@ REACT_APP_REGION=<AWS region>
 | _Teammate_ | _e.g. Frontend_ | [@username](https://github.com/username) |
 | _Teammate_ | _e.g. AI / Prompts_ | [@username](https://github.com/username) |
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
