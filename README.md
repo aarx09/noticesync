@@ -1,5 +1,8 @@
 # noticesync
 AI-powered academic notice intelligence platform built using AWS
+
+### APP DEMO URL:
+[Click here to view NoticeSync](https://main.d2fb82oib1okrd.amplifyapp.com/)
 # Notice Sync
 
 > Deadlines and room changes shouldn't get buried in group chats. Notice Sync turns messy announcements into structured, dated, targeted alerts, with a human approving everything before it is sent.
@@ -176,14 +179,65 @@ NoticeSync/
 │   └── script.js           # Frontend logic and interactions
 │
 ├── backend/
-│   ├── functions/
-│   │   ├── submit/
-│   │   ├── approve/
-│   │   ├── subscribe/
-│   │   ├── sendNotification/
-│   │   └── acknowledge/
-│   └── workflows/
+│   backend/
 │
+├── config.py
+├── requirements.txt
+│
+├── functions/
+│   ├── acknowledge/
+│   │   └── handler.py
+│   │
+│   ├── approve/
+│   │   └── handler.py
+│   │
+│   ├── getAcknowledgments/
+│   │   └── handler.py
+│   │
+│   ├── getEvents/
+│   │   └── handler.py
+│   │
+│   ├── getNotices/
+│   │   └── handler.py
+│   │
+│   ├── getUser/
+│   │   └── handler.py
+│   │
+│   ├── managePermissions/
+│   │   └── handler.py
+│   │
+│   ├── manageStaffSchedules/
+│   │   └── handler.py
+│   │
+│   ├── registerBrowser/
+│   │   └── handler.py
+│   │
+│   ├── reject/
+│   │   └── handler.py
+│   │
+│   ├── reviseNotice/
+│   │   └── handler.py
+│   │
+│   ├── sendNotification/
+│   │   └── handler.py
+│   │
+│   └── submit/
+│       └── handler.py
+│
+├── shared/
+│   ├── authorization.py
+│   ├── bedrock.py
+│   ├── database.py
+│   ├── notification.py
+│   ├── response.py
+│   ├── scheduler.py
+│   └── validation.py
+│
+├── tests/
+│
+└── workflows/
+│   ├── noticeProcessing.asl.json
+│   └── noticeRevision.asl.json
 ├── .gitignore
 ├── infra/                 # AWS CDK
 ├── prompts/               # Bedrock extraction prompts
@@ -225,11 +279,12 @@ npm start
 
 ##  Team
 
-| Name | Role | GitHub |
-|---|---|---|
-| _YourName_ | _e.g. Backend / AWS_ | [@username](https://github.com/username) |
-| _Teammate_ | _e.g. Frontend_ | [@username](https://github.com/username) |
-| _Teammate_ | _e.g. AI / Prompts_ | [@username](https://github.com/username) |
+| Name | GitHub |
+|---|---|
+| Aaryan Aditya Das | [@aarx09](https://github.com/aarx09) |
+| Aakanksha Kishore| [@Aakanksha-2025](https://github.com/Aakanksha-2025) |
+| Shreya Mondal | [@shreya-mondal26](https://github.com/shreya-mondal26) |
+| Hemakshi Rout|  [@hemakshii15](https://github.com/hemakshii15) |
 
 
 <p align="center">Built with cloud on AWS for <strong>Track 2: Notice Radar</strong></p>
