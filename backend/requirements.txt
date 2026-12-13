@@ -1,0 +1,8 @@
+boto3
+pywebpush
+py-vapid
+pydantic
+python-dateutil
+python-dotenv
+pytest
+requests
