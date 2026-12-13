@@ -194,10 +194,5 @@ REACT_APP_REGION=<AWS region>
 | _Teammate_ | _e.g. Frontend_ | [@username](https://github.com/username) |
 | _Teammate_ | _e.g. AI / Prompts_ | [@username](https://github.com/username) |
 
-##  License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
-
----
 
 <p align="center">Built with ☁️ on AWS for <strong>Track 2: Notice Radar</strong></p>
