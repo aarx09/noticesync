@@ -38,35 +38,35 @@ Notice Sync is a notice hub. A class rep, faculty member or club lead **pastes t
 ## Architecture
 
 ```
+
 notice-sync (AWS architecture)
 ├── frontend
-│   ├── CloudFront + WAF          # fast, protected delivery
-│   └── S3                        # hosts the React app
+│   ├── CloudFront                 # HTTPS delivery
+│   └── S3                         # Hosts React PWA
+│       ├── manifest.webmanifest   # Installable app metadata
+│       └── service-worker.js      # Receives and displays notifications
 ├── auth-and-api
-│   ├── Cognito                   # login + roles (student, rep, faculty, admin)
-│   ├── API Gateway               # REST API for the web app
-│   └── Lambda                    # submit, approve, subscribe, acknowledge
-├── workflow                      # orchestrated by Step Functions
-│   ├── 1-extract
-│   │   ├── S3                    # stores uploaded notices
-│   │   ├── Textract              # reads photos and scanned PDFs
-│   │   ├── Comprehend            # language + entity detection
-│   │   └── Bedrock (Claude)      # structured data + confidence score
-│   ├── 2-approve                 # human reviews and approves the draft
-│   ├── 3-schedule
-│   │   └── EventBridge Scheduler # reminders at exact times
-│   └── 4-deliver
-│       ├── SES                   # email reminders and digests
-│       └── Translate             # regional-language alerts
+│   ├── Cognito                    # Login + roles
+│   ├── API Gateway                # REST API
+│   └── Lambda                     # Submit, approve, subscribe, acknowledge
+├── notice-processing
+│   ├── S3                         # Uploaded notices
+│   ├── Textract                   # Reads photos and scanned PDFs
+│   └── Bedrock                    # Extracts structured notice data
+├── scheduling-and-delivery
+│   ├── EventBridge Scheduler      # Triggers reminders
+│   └── Lambda                     # Finds recipients and sends Web Push
+│       └── Web Push + VAPID       # Browser push delivery protocol
 ├── database
 │   └── DynamoDB
 │       ├── Notices
 │       ├── Groups
 │       ├── Subscriptions
+│       ├── PushSubscriptions      # Device push endpoints and keys
 │       └── Acknowledgements
-└── security-and-monitoring
-    ├── KMS                       # encryption of stored notices
-    └── CloudWatch / X-Ray        # monitoring and tracing
+└── monitoring
+    └── CloudWatch                 # Logs and monitoring
+
 ```
 
 > *Replace this with an exported architecture diagram image in `/docs` once finalised.*
