@@ -56,7 +56,6 @@ notice-sync (AWS architecture)
 │   ├── 3-schedule
 │   │   └── EventBridge Scheduler # reminders at exact times
 │   └── 4-deliver
-│       ├── SNS                   # group-wise SMS/push fan-out
 │       ├── SES                   # email reminders and digests
 │       └── Translate             # regional-language alerts
 ├── database
