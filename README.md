@@ -222,28 +222,6 @@ npm install
 npm start
 ```
 
-### Configuration
-
-Create a `.env` file in `frontend/` with the values printed after deployment:
-
-```
-REACT_APP_API_URL=<API Gateway URL>
-REACT_APP_USER_POOL_ID=<Cognito User Pool ID>
-REACT_APP_USER_POOL_CLIENT_ID=<Cognito App Client ID>
-REACT_APP_REGION=<AWS region>
-```
-
->  Never commit `.env` files or AWS credentials.
-
-## 🗺️ Roadmap
-
-- [x] Project idea and architecture
-- [ ] **Phase 1:** paste text → Lambda + Bedrock extraction → DynamoDB → review screen
-- [ ] **Phase 2:** approve → EventBridge Scheduler → SNS/SES delivery
-- [ ] **Phase 3:** Cognito login, group subscriptions, personal feed
-- [ ] **Phase 4:** versioning, change diff, seen-by tracking
-- [ ] **Phase 5:** Textract (photos/PDFs), Step Functions workflow, Translate, `.ics` calendar export
-- [ ] **Phase 6:** CloudFront + WAF, monitoring, demo data
 
 ##  Team
 
