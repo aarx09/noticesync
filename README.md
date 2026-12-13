@@ -13,8 +13,11 @@ AI-powered academic notice intelligence platform built using AWS
 ## Problem
 
 Important notices such as assignment deadlines, exam schedules and room changes are scattered across WhatsApp groups, emails and physical notice boards. Students miss them, class representatives re-type and forward the same message again and again, and faculty can't tell whether a change actually reached everyone.
+Non-teaching staff also face difficulties keeping track of duty schedules, shift changes, administrative announcements, maintenance responsibilities and event-related assignments.
 
-**Who it affects:** students, class representatives, club members and faculty.
+Fragmented communication can lead to missed duties, scheduling conflicts and operational delays
+
+**Who it affects:** students, class representatives, club members, faculty and non-teaching staff, including administrative, laboratory, maintenance and support personnel.
 
 ## Our Solution
 
@@ -163,7 +166,7 @@ notice-sync/
 - An AWS account with access to **Amazon Bedrock** (enable the model you use in the Bedrock console)
 - [AWS CLI](https://aws.amazon.com/cli/) configured (`aws configure`)
 - Node.js 18+ and npm
-- AWS CDK or SAM CLI (whichever your `infra/` uses)
+- AWS CDK
 
 ### Installation
 
